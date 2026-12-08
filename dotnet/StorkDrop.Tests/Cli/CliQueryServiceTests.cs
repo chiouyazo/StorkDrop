@@ -33,8 +33,16 @@ public sealed class CliQueryServiceTests
         string id,
         string version,
         string? badge = null,
-        InstallType type = InstallType.Executable
-    ) => new(id, id.ToUpperInvariant(), version, new DateOnly(2026, 1, 1), type, BadgeText: badge);
+        InstallType? type = null
+    ) =>
+        new(
+            id,
+            id.ToUpperInvariant(),
+            version,
+            new DateOnly(2026, 1, 1),
+            type ?? InstallType.Executable,
+            BadgeText: badge
+        );
 
     private static InstalledProduct Installed(
         string id,
@@ -287,7 +295,7 @@ public sealed class CliQueryServiceTests
         code.Should().Be(CliExitCodes.Success);
         JsonElement product = Output().GetProperty("products")[0];
         product.GetProperty("version").GetString().Should().Be("2.0.0");
-        product.GetProperty("installType").GetString().Should().Be("executable");
+        product.GetProperty("installType").GetString().Should().Be("Executable");
         product.GetProperty("badgeText").GetString().Should().Be("EPIC");
         product.GetProperty("feedId").GetString().Should().Be("f1");
         product.GetProperty("installed")[0].GetProperty("version").GetString().Should().Be("1.0.0");

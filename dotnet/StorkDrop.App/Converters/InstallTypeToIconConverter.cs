@@ -8,14 +8,17 @@ public sealed class InstallTypeToIconConverter : IValueConverter
 {
     public object Convert(object? value, Type targetType, object? parameter, CultureInfo culture)
     {
-        return value switch
+        if (value is InstallType type)
         {
-            InstallType.Plugin => "\uE8F1",
-            InstallType.Suite => "\uE8F9",
-            InstallType.Bundle => "\uE8B7",
-            InstallType.Executable => "\uE945",
-            _ => "\uE8F1",
-        };
+            if (type.IsSuite)
+                return "\uE8F9";
+            if (type.IsBundle)
+                return "\uE8B7";
+            if (type.IsExecutable)
+                return "\uE945";
+        }
+
+        return "\uE8F1";
     }
 
     public object ConvertBack(

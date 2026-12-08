@@ -162,7 +162,7 @@ internal static class DemoProducts
         long downloadSizeBytes = 24_000_000,
         string? contentSha256 = null,
         bool allowMultipleInstances = false,
-        InstallType installType = InstallType.Executable,
+        InstallType? installType = null,
         string? recommendedInstallPath = null
     ) =>
         new ProductManifest(
@@ -170,7 +170,7 @@ internal static class DemoProducts
             Title: title,
             Version: version,
             ReleaseDate: new DateOnly(2026, 11, 1),
-            InstallType: installType,
+            InstallType: installType ?? InstallType.Executable,
             Description: description,
             ReleaseNotes: releaseNotes ?? $"Demo release notes for {title} {version}.",
             RecommendedInstallPath: recommendedInstallPath

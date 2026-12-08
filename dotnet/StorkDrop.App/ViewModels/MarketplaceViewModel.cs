@@ -819,13 +819,9 @@ public partial class MarketplaceViewModel : ObservableObject
         if (
             SelectedFilterName is not null
             && SelectedFilterName != LocalizationManager.GetString("Filter_AllTypes")
-            && Enum.TryParse<InstallType>(
-                SelectedFilterName,
-                ignoreCase: true,
-                out InstallType filterType
-            )
         )
         {
+            InstallType filterType = new InstallType(SelectedFilterName);
             filtered = filtered.Where(c => c.InstallType == filterType);
         }
 

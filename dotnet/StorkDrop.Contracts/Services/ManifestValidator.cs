@@ -28,8 +28,8 @@ public sealed class ManifestValidator
         if (manifest.ReleaseDate == default)
             errors.Add("ReleaseDate is required.");
 
-        if (!Enum.IsDefined(manifest.InstallType))
-            errors.Add($"InstallType '{manifest.InstallType}' is not a valid install type.");
+        if (string.IsNullOrWhiteSpace(manifest.InstallType.Value))
+            errors.Add("InstallType is required.");
 
         if (
             manifest.InstallType == InstallType.Bundle
